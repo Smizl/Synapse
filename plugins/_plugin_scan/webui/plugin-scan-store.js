@@ -216,7 +216,7 @@ export const store = createStore("pluginScan", {
       if (Date.now() >= deadline) {
         if (gen === _pollGen) {
           this.scanning = false;
-          void toastFrontendError("Scan timed out while waiting for the agent response", SCAN_TITLE);
+          void toastFrontendError("Scan timed out while waiting for Synapse response", SCAN_TITLE);
           console.error(`Scan poll timed out for context ${ctxId}`);
         }
         return;

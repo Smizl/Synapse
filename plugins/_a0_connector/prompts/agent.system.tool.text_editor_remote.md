@@ -1,7 +1,7 @@
 # text_editor_remote tool
 
 This tool allows you to read, write, and patch files on the **remote machine where the CLI is running**.
-This is different from `text_editor` which operates on the Agent Zero server's filesystem.
+This is different from `text_editor` which operates on the Synapse server's filesystem.
 
 Use `text_editor_remote` when the user asks you to edit files on their local machine while connected via the CLI.
 
@@ -55,6 +55,6 @@ Applies line-range patches to the file. Use the same format as the standard `tex
 
 ## Notes
 - Always read the file first before patching to get current line numbers.
-- Paths are evaluated on the **remote machine's filesystem**, not the Agent Zero server.
+- Paths are evaluated on the **remote machine's filesystem**, not the Synapse server.
 - If no CLI is connected, the tool will return an error message.
 - The transport uses `connector_file_op` and `connector_file_op_result` with a shared `op_id`.

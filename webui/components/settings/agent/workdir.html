@@ -29,9 +29,9 @@
 
           <div class="field">
             <div class="field-label">
-              <div class="field-title">Show workdir structure to the agent</div>
+              <div class="field-title">Show workdir structure to Synapse</div>
               <div class="field-description">
-                When turned on, the workdir file structure will be injected into the context window of the agent.
+                When turned on, the workdir file structure will be injected into the context window of Synapse.
               </div>
             </div>
             <div class="field-control">
@@ -57,7 +57,7 @@
               <div class="field">
                 <div class="field-label">
                   <div class="field-title">Max Lines</div>
-                  <div class="field-description">Maximum total lines outputted for the agent (0 = unlimited).</div>
+                  <div class="field-description">Maximum total lines outputted for Synapse (0 = unlimited).</div>
                 </div>
                 <div class="field-control">
                   <input type="number" x-model.number="$store.settings.settings.workdir_max_lines" min="0" step="1" />

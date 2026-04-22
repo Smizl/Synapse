@@ -51,7 +51,7 @@ def _build_model(use_chat_model: bool, preset_name: str | None, agent):
     """Build the LLM model for compaction based on user selection.
 
     If preset_name is given, builds from that preset's config.
-    Otherwise falls back to the agent's currently configured model.
+    Otherwise falls back to Synapse's currently configured model.
     """
     if preset_name:
         preset = get_preset_by_name(preset_name)

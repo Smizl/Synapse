@@ -1,7 +1,7 @@
 # code_execution_remote tool
 
 This tool runs shell-backed execution on the **remote machine where the CLI is running**.
-It converges onto Agent Zero Core's persistent local-shell model, so the frontend session
+It converges onto Synapse Core's persistent local-shell model, so the frontend session
 can execute terminal commands and shell-launched `python` / `nodejs` snippets while keeping
 session ids stable across calls.
 

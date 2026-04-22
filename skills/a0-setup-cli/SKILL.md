@@ -1,17 +1,17 @@
 ---
 name: a0-setup-cli
-description: Guide the user through installing and connecting the A0 CLI on the host machine so Dockerized Agent Zero can work on real local files. Use when asked to install A0, set up the CLI connector, connect Agent Zero to local files, or troubleshoot host-vs-container setup confusion.
+description: Guide the user through installing and connecting the A0 CLI on the host machine so Dockerized Synapse can work on real local files. Use when asked to install A0, set up the CLI connector, connect Synapse to local files, or troubleshoot host-vs-container setup confusion.
 version: 1.1.0
-author: Agent Zero Team
+author: Synapse Team
 tags: ["agent-zero", "a0", "cli", "connector", "docker", "setup", "local-files"]
 trigger_patterns:
   - "install a0"
   - "install a0 cli"
   - "set up a0 cli"
   - "set up a0 cli connector"
-  - "connect a0 to agent zero"
-  - "connect agent zero to local files"
-  - "let agent zero work on my local files"
+  - "connect a0 to synapse"
+  - "connect synapse to local files"
+  - "let synapse work on my local files"
   - "install the terminal connector"
   - "help me set up the a0 cli connector"
   - "install a0 connector"
@@ -19,13 +19,13 @@ trigger_patterns:
 
 # A0 CLI Host Setup
 
-Use this skill to guide the user through installing `a0` on their host machine and connecting it to Agent Zero.
+Use this skill to guide the user through installing `a0` on their host machine and connecting it to Synapse.
 
 ## Core Boundary
 
-- Agent Zero stays in Docker or its sandboxed runtime.
+- Synapse stays in Docker or its sandboxed runtime.
 - `a0` installs and runs on the user's host machine.
-- The whole point is to let Agent Zero work on the real files on the user's computer.
+- The whole point is to let Synapse work on the real files on the user's computer.
 
 ## Response Flow
 
@@ -39,9 +39,9 @@ If they already tried, diagnose that attempt before repeating instructions.
 
 ### 2. Stop container installs immediately
 
-If the user is inside the Agent Zero container, `/a0`, `docker exec`, or another sandbox shell, stop and say:
+If the user is inside the Synapse container, `/a0`, `docker exec`, or another sandbox shell, stop and say:
 
-> `a0` does not get installed inside the Agent Zero container. Exit to your normal host terminal first. Agent Zero stays in Docker; `a0` belongs on your machine.
+> `a0` does not get installed inside the Synapse container. Exit to your normal host terminal first. Synapse stays in Docker; `a0` belongs on your machine.
 
 Do not keep giving install commands until they are back on the host.
 
@@ -105,8 +105,8 @@ If the command is not found yet, tell them to open a new terminal and run `a0` a
 Tell the user what to expect:
 
 - `a0` opens the host picker first.
-- If Agent Zero is running locally, `a0` may discover it automatically.
-- If not, the user can enter the Agent Zero web URL manually in the custom URL field.
+- If Synapse is running locally, `a0` may discover it automatically.
+- If not, the user can enter the Synapse web URL manually in the custom URL field.
 - The custom URL can be either a normal address with a port, such as `http://localhost:50001`, or a tunnel URL.
 - For Flare Tunnel, tell the user to open `Settings > External Services > Flare Tunnel`, click `Create Tunnel`, then copy and paste the HTTPS URL into `a0` exactly as shown.
 - Tunnel URLs such as `https://example.trycloudflare.com` do not need a port appended.
@@ -131,16 +131,16 @@ a0
 Successful setup looks like this:
 
 - `a0` starts on the host machine.
-- It connects to the user's Agent Zero instance or reaches the login step.
+- It connects to the user's Synapse instance or reaches the login step.
 - The user can open a chat from the terminal.
-- Agent Zero can now act on real files on the host through the connector flow while Agent Zero itself still runs in Docker.
+- Synapse can now act on real files on the host through the connector flow while Synapse itself still runs in Docker.
 
 ## Troubleshooting
 
 - If the user says they installed inside Docker or shows `/a0` paths, redirect them to the host-machine install.
-- If `a0` gets a connector `404`, explain that the running Agent Zero build likely does not include the builtin `_a0_connector` support yet and should be updated.
+- If `a0` gets a connector `404`, explain that the running Synapse build likely does not include the builtin `_a0_connector` support yet and should be updated.
 - If the browser UI works but `a0` does not, remind them the web UI can run without connector support but the CLI cannot.
-- If Docker discovery does not find the instance, have them enter the exact Agent Zero URL with `host:port`, or create a Flare Tunnel in `Settings > External Services > Flare Tunnel` and paste that HTTPS URL directly.
+- If Docker discovery does not find the instance, have them enter the exact Synapse URL with `host:port`, or create a Flare Tunnel in `Settings > External Services > Flare Tunnel` and paste that HTTPS URL directly.
 
 ## Example Requests And Responses
 
@@ -158,7 +158,7 @@ Respond like this:
 
 ### Example 2
 
-User: "I'm inside the Agent Zero container. How do I install A0?"
+User: "I'm inside the Synapse container. How do I install A0?"
 
 Respond like this:
 
@@ -175,4 +175,4 @@ Respond like this:
 - Say the public installer URL is only a placeholder path.
 - Switch to a manual `uv tool install --upgrade <package-spec>` flow.
 - Offer examples for a local checkout, internal Git host, or the public Git URL if that one works.
-- Then tell them to run `a0` and connect to Agent Zero.
+- Then tell them to run `a0` and connect to Synapse.

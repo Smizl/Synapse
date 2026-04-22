@@ -1,6 +1,6 @@
 # WhatsApp Integration Plugin
 
-Communicate with Agent Zero via WhatsApp using a Baileys-based Node.js bridge.
+Communicate with Synapse via WhatsApp using a Baileys-based Node.js bridge.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Dependencies are auto-installed on first bridge start if missing.
 5. Use `/project <name>`, `/config <preset>`, or `/send` in WhatsApp to control the active chat directly
 
 The WhatsApp session persists across restarts in `tmp/whatsapp/session/`. No re-pairing needed unless you disconnect via settings.
-Be careful: if you use your personal number and leave `allowed_numbers` open, other people could misuse your Agent Zero.
+Be careful: if you use your personal number and leave `allowed_numbers` open, other people could misuse your Synapse.
 
 ## Configuration
 
@@ -45,7 +45,7 @@ Be careful: if you use your personal number and leave `allowed_numbers` open, ot
 ## How It Works
 
 1. The bridge connects to WhatsApp via Baileys and exposes HTTP endpoints on localhost
-2. In personal-number mode, you can message your own WhatsApp number to talk to the agent, and the agent can also handle messages that other people send to that number
+2. In personal-number mode, you can message your own WhatsApp number to talk to Synapse, and the agent can also handle messages that other people send to that number
 3. The plugin polls the bridge for new messages every few seconds
 4. Incoming messages are routed to existing chats by WhatsApp chat ID or new chats are created
 5. Agent responses are sent back via the bridge as WhatsApp messages
@@ -60,5 +60,5 @@ whatsapp-bridge/bridge.js  (Node.js subprocess)
     ↕ (HTTP API on localhost)
 Python helpers (wa_client, handler, bridge_manager)
     ↕ (Framework extensions)
-Agent Zero
+Synapse
 ```

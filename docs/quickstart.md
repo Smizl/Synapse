@@ -1,5 +1,5 @@
 # Quick Start
-This guide provides a quick introduction to using Agent Zero. We'll cover the recommended install path and running your first Skill.
+This guide provides a quick introduction to using Synapse. We'll cover the recommended install path and running your first Skill.
 
 ## Installation (recommended)
 
@@ -23,11 +23,11 @@ Follow the CLI prompts for port and authentication, complete onboarding, then op
 > [!NOTE]
 > For manual Docker Desktop setup, volume mapping, and platform-specific detail, see the [Installation Guide](setup/installation.md#manual-installation-advanced).
 
-## Use Agent Zero on your real local files
+## Use Synapse on your real local files
 
-If you want Agent Zero to work on the actual files on your computer, this is the important part.
+If you want Synapse to work on the actual files on your computer, this is the important part.
 
-Agent Zero stays in Docker for safety. The A0 CLI installs and runs on your host machine. That host-side CLI is what lets Agent Zero work on the real files on your real computer.
+Synapse stays in Docker for safety. The A0 CLI installs and runs on your host machine. That host-side CLI is what lets Synapse work on the real files on your real computer.
 
 **macOS / Linux:**
 ```bash
@@ -39,7 +39,7 @@ curl -LsSf https://raw.githubusercontent.com/agent0ai/a0-connector/main/install.
 irm https://raw.githubusercontent.com/agent0ai/a0-connector/main/install.ps1 | iex
 ```
 
-Run those on the host machine, not inside the Agent Zero container.
+Run those on the host machine, not inside the Synapse container.
 
 Then launch:
 
@@ -47,15 +47,15 @@ Then launch:
 a0
 ```
 
-Once `a0` connects, open or create a chat there. That is the path that lets Agent Zero stay in Docker while still working on real local files on your machine.
+Once `a0` connects, open or create a chat there. That is the path that lets Synapse stay in Docker while still working on real local files on your machine.
 
 For the full setup flow, manual fallback install paths, remote-host tips, and a copy-ready brief for another agent, see the [A0 CLI Connector guide](guides/a0-cli-connector.md).
 
 ### Open the Web UI and configure your API key
 
-Open your browser and navigate to `http://localhost:<PORT>`. The Web UI will show the onboarding banner. Click Start Onboarding to set your AI models and API key.
+Open your browser and navigate to `http://localhost:<PORT>`. The Web UI will show the onboarding banner. Click Start Setup to set your AI models and API key.
 
-![Agent Zero Web UI](res/setup/6-docker-a0-running-new.png)
+![Synapse Web UI](res/setup/6-docker-a0-running-new.png)
 
 Click **Add your API key** to open Settings and configure:
 
@@ -64,11 +64,11 @@ Click **Add your API key** to open Settings and configure:
 - **Model Selection:** Choose your chat model (e.g., `anthropic/claude-sonnet-4-6` for OpenRouter)
 
 > [!NOTE]
-> Agent Zero supports any LLM provider, including local models via Ollama. For detailed provider configuration and local model setup, see the [Installation Guide](setup/installation.md#choosing-your-llms).
+> Synapse supports any LLM provider, including local models via Ollama. For detailed provider configuration and local model setup, see the [Installation Guide](setup/installation.md#choosing-your-llms).
 
 ### Start your first chat
 
-Once configured, you'll see the Agent Zero dashboard with access to:
+Once configured, you'll see the Synapse dashboard with access to:
 
 - **Projects** - organize your work into projects
 - **Memory** - open the memory dashboard
@@ -77,9 +77,9 @@ Once configured, you'll see the Agent Zero dashboard with access to:
 - **Settings** - configure models and preferences
 - **System Stats** - monitor resource usage
 
-Click **New Chat** to start creating with Agent Zero!
+Click **New Chat** to start creating with Synapse!
 
-![Agent Zero Dashboard](res/quickstart/ui_newchat1.png)
+![Synapse Dashboard](res/quickstart/ui_newchat1.png)
 
 > [!TIP]
 > The Web UI provides a comprehensive chat actions dropdown with options for managing conversations, including creating new chats, resetting, saving/loading, and many more advanced features. Chats are saved in JSON format in the `/usr/chats` directory.
@@ -89,10 +89,10 @@ Click **New Chat** to start creating with Agent Zero!
 ---
 
 ## Example Interaction
-Let's ask Agent Zero to use one of the built-in skills. Here's how:
+Let's ask Synapse to use one of the built-in skills. Here's how:
 
 1. Type "Activate your brainstorming skill" in the chat input field and press Enter or click the send button.
-2. Agent Zero will process your request. You'll see its thoughts and tool calls in the UI.
+2. Synapse will process your request. You'll see its thoughts and tool calls in the UI.
 3. The agent will acknowledge the skill activation and ask you for a follow-up on the brainstorming request.
 
 Here's an example of what you might see in the Web UI at step 3:
@@ -100,7 +100,7 @@ Here's an example of what you might see in the Web UI at step 3:
 ![1](res/quickstart/image-24.png)
 
 ## Next Steps
-Now that you've run a simple task, you can experiment with more complex requests. Try asking Agent Zero to:
+Now that you've run a simple task, you can experiment with more complex requests. Try asking Synapse to:
 
 * Connect to your email
 * Execute shell commands

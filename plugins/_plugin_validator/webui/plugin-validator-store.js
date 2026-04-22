@@ -429,7 +429,7 @@ export const store = createStore("pluginValidator", {
       if (Date.now() >= deadline) {
         if (gen === _pollGen) {
           this.validating = false;
-          void toastFrontendError("Validation timed out while waiting for the agent response", "Plugin Validator");
+          void toastFrontendError("Validation timed out while waiting for Synapse response", "Plugin Validator");
           console.error(`Validation poll timed out for context ${ctxId}`);
         }
         return;

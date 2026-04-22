@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Agent Zero</title>
+    <title>Synapse</title>
     <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
     <link rel="stylesheet" href="index.css">
     <link rel="stylesheet" href="css/messages.css">
@@ -73,6 +73,42 @@
     </script>
     <!-- Plugin head injections (scripts, stylesheets) -->
     <x-extension id="page-head"></x-extension>
+    <script src="/js/translation-guard.js"></script>
+<style>
+
+/* translation stability */
+.notranslate,
+[translate="no"] {
+  unicode-bidi: isolate;
+}
+
+.material-symbols-outlined.notranslate,
+.material-symbols-outlined[translate="no"] {
+  font-family: 'Material Symbols Outlined' !important;
+  white-space: nowrap !important;
+}
+
+input.notranslate,
+textarea.notranslate,
+select.notranslate,
+option.notranslate {
+  white-space: nowrap !important;
+}
+
+.field-label,
+.field-title,
+.section-title,
+.section-description,
+.button,
+.dropdown-item,
+.modal-header,
+.modal-bd,
+.onboarding-welcome-text {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+</style>
 </head>
 
 <body class="dark-mode device-pointer" x-data>

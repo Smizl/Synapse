@@ -4,7 +4,7 @@ Retry once after an unexpected critical exception so the agent has a chance to r
 
 ## What It Does
 
-This plugin hooks into the agent lifecycle and automatically retries the current loop once when an unhandled critical exception occurs.
+This plugin hooks into Synapse lifecycle and automatically retries the current loop once when an unhandled critical exception occurs.
 
 It does **not** retry exceptions that are already treated as controlled agent flow, such as:
 

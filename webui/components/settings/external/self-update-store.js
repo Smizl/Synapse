@@ -200,7 +200,7 @@ const model = {
       return "Checking update status...";
     }
     if (!this.isSupported) {
-      return "Self-update is currently available only in dockerized Agent Zero deployments that boot through /exe/run_A0.sh.";
+      return "Self-update is currently available only in dockerized Synapse deployments that boot through /exe/run_A0.sh.";
     }
     if (!this.mainBranchLatestSupported) {
       return "The main branch is not currently available from the configured remote.";
@@ -215,7 +215,7 @@ const model = {
       if (this.quickBehindMinorCount !== null && this.quickBehindMinorCount <= 3) {
         return `This instance is ${this.quickBehindMinorCount} minor version${this.quickBehindMinorCount === 1 ? "" : "s"} behind the latest release currently available on main.`;
       }
-      return `This instance is significantly behind the latest release currently available on main. Restart Agent Zero to move to ${this.mainBranchLatestVersion}.`;
+      return `This instance is significantly behind the latest release currently available on main. Restart Synapse to move to ${this.mainBranchLatestVersion}.`;
     }
     if (this.quickUpdateComparison === 0) {
       return "This instance already matches the latest version currently available on main.";
@@ -473,7 +473,7 @@ const model = {
     if (detail) {
       detail.textContent =
         this.restartDetailText ||
-        "Agent Zero is restarting, applying the requested release, and will reload this page when the health check responds again.";
+        "Synapse is restarting, applying the requested release, and will reload this page when the health check responds again.";
     }
   },
 
@@ -657,7 +657,7 @@ const model = {
     this.error = "";
     this.setRestartState(
       "Preparing update",
-      "Saving the request and asking Agent Zero to restart."
+      "Saving the request and asking Synapse to restart."
     );
     this.ensureProgressOverlay();
     try {
@@ -729,7 +729,7 @@ const model = {
         backup_name: this.form.backup_name,
         backup_conflict_policy: this.form.backup_conflict_policy,
       },
-      "Agent Zero is restarting to apply the requested branch and version target.",
+      "Synapse is restarting to apply the requested branch and version target.",
     );
   },
 
@@ -759,7 +759,7 @@ const model = {
         backup_conflict_policy:
           this.info?.defaults?.backup_conflict_policy || "rename",
       },
-      "Agent Zero is restarting to apply the latest version from main.",
+      "Synapse is restarting to apply the latest version from main.",
     );
   },
 
@@ -769,7 +769,7 @@ const model = {
     let observedBackendUnavailable = false;
     this.setRestartState(
       "Starting self-update",
-      "The request was saved. Agent Zero is about to restart and apply the requested branch and version target."
+      "The request was saved. Synapse is about to restart and apply the requested branch and version target."
     );
     this.ensureProgressOverlay();
 
@@ -790,11 +790,11 @@ const model = {
       if (restartResponse && !restartResponse.ok) {
         if (restartResponse.status >= 500) {
           console.warn(
-            `Restart request returned HTTP ${restartResponse.status} while Agent Zero was shutting down. Continuing to wait for the new runtime.`
+            `Restart request returned HTTP ${restartResponse.status} while Synapse was shutting down. Continuing to wait for the new runtime.`
           );
           this.setRestartState(
             "Restarting backend",
-            "Agent Zero is shutting down and applying the update. Waiting for the new runtime to come back healthy."
+            "Synapse is shutting down and applying the update. Waiting for the new runtime to come back healthy."
           );
         } else {
           throw new Error(
@@ -804,7 +804,7 @@ const model = {
       } else {
         this.setRestartState(
           "Restarting backend",
-          "Agent Zero accepted the restart request. Waiting for the updater to take over."
+          "Synapse accepted the restart request. Waiting for the updater to take over."
         );
       }
     } catch (error) {
@@ -815,7 +815,7 @@ const model = {
         throw error;
       }
       console.warn(
-        "Restart request connection closed while Agent Zero was restarting:",
+        "Restart request connection closed while Synapse was restarting:",
         error
       );
     }
@@ -830,7 +830,7 @@ const model = {
     let lastError = "";
     this.setRestartState(
       "Update in progress",
-      "Agent Zero is restarting and the updater is running. This page will reload automatically when /api/health starts responding again."
+      "Synapse is restarting and the updater is running. This page will reload automatically when /api/health starts responding again."
     );
 
     while (Date.now() < deadline) {
@@ -847,14 +847,14 @@ const model = {
         if (response.ok) {
           this.setRestartState(
             "Restarting backend",
-            "Waiting for Agent Zero to disconnect before reloading the page."
+            "Waiting for Synapse to disconnect before reloading the page."
           );
           lastError = "Health check is still responding before the restart has completed.";
         } else {
           observedBackendUnavailable = true;
           this.setRestartState(
             "Update in progress",
-            "Agent Zero is restarting and the updater is running. This page will reload automatically when the health check becomes healthy again."
+            "Synapse is restarting and the updater is running. This page will reload automatically when the health check becomes healthy again."
           );
           lastError = `Health check returned HTTP ${response.status}.`;
         }
@@ -862,7 +862,7 @@ const model = {
         observedBackendUnavailable = true;
         this.setRestartState(
           "Update in progress",
-          "Agent Zero is temporarily unavailable while it restarts. Waiting for the new runtime to become healthy."
+          "Synapse is temporarily unavailable while it restarts. Waiting for the new runtime to become healthy."
         );
         lastError = error?.message || String(error);
       }
@@ -879,7 +879,7 @@ const model = {
     this.resetRestartState();
     this.removeProgressOverlay();
     this.error =
-      "Agent Zero did not come back within the expected window. It may still be rolling back. " +
+      "Synapse did not come back within the expected window. It may still be rolling back. " +
       (lastError ? `Last health check error: ${lastError}` : "");
     await this.refresh();
   },

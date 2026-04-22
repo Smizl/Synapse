@@ -1,6 +1,6 @@
 # Code Execution
 
-Run terminal commands and execute Python or Node.js code through Agent Zero using persistent shell sessions.
+Run terminal commands and execute Python or Node.js code through Synapse using persistent shell sessions.
 
 ## What It Does
 
@@ -36,7 +36,7 @@ This plugin provides the code execution tool used by agents for development task
 - **Configuration**
   - `default_config.yaml` defines execution, prompt, and timeout settings.
 - **Prompts**
-  - `prompts/` contains the response templates shown to the agent.
+  - `prompts/` contains the response templates shown to Synapse.
 
 ## Configuration Scope
 

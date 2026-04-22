@@ -10,7 +10,7 @@ class MissingApiKeyCheck(Extension):
     CONFIGURE_MODEL_SETTINGS_LINK = (
         """<div class="onboarding-banner-btn-container" style="margin-top: 12px;">"""
         """<button class="btn btn-ok" onclick="window.openModal('/plugins/_onboarding/webui/onboarding.html');return false;">"""
-        """Start Onboarding</button>"""
+        """Start Setup</button>"""
         """</div>"""
     )
 
@@ -23,9 +23,9 @@ class MissingApiKeyCheck(Extension):
                 "id": "missing-api-key",
                 "type": "error",
                 "priority": 100,
-                "title": "Welcome to Agent Zero!",
-                "html": f"""You're almost ready to chat. Please configure your models to continue.<br>
-                         Insert your API key in the onboarding wizard.
+                "title": "Welcome to Synapse!",
+                "html": f"""You're almost ready to start. Please configure your models to continue.<br>
+                         Insert your API key in the setup wizard.
                          {self.CONFIGURE_MODEL_SETTINGS_LINK}""",
                 "dismissible": False,
                 "source": "backend",

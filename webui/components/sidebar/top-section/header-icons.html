@@ -22,11 +22,15 @@
       :class="{ 'sidebar-header-panel-open': $store.sidebar.headOpen() }"
     >
       <div id="logo-bar">
-        <a href="https://github.com/agent0ai/agent-zero" target="_blank" rel="noopener noreferrer" aria-label="Agent Zero on GitHub">
+        <a href="#" aria-label="Synapse">
           <div class="logo-container">
-            <span id="a0-logo" class="logo-expanded" role="img" aria-label="Agent Zero"></span>
+            <span id="a0-logo" class="logo-expanded" role="img" aria-label="Synapse">
+  <img src="/public/a0-fullDark.svg" alt="Synapse" style="height:32px; width:auto; display:block;">
+</span>
             <!-- Placeholder for the single 'A' logo asset -->
-            <span id="a0-logo-collapsed" class="logo-collapsed" role="img" aria-label="Agent Zero"></span>
+            <span id="a0-logo-collapsed" class="logo-collapsed" role="img" aria-label="Synapse">
+  <img src="/public/a0-collapsed.svg" alt="Synapse" style="height:32px; width:32px; display:block;">
+</span>
           </div>
         </a>
       </div>
@@ -130,7 +134,7 @@
 
         <button class="dropdown-item" @click="$confirmClick($event, () => { $store.chats.restart(); $store.sidebar.menuClose() })">
           <span class="material-symbols-outlined">restart_alt</span>
-          <span>Restart A0</span>
+          <span>Restart Synapse</span>
         </button>
 
         <div id="sidebar-quick-actions-dropdown-slot-end"></div>
@@ -393,6 +397,32 @@
     .light-mode .sidebar-header-panel .toggle-sidebar-button:active {
       background-color: var(--color-background-hover);
     }
-  </style>
+  
+#a0-logo,
+.logo-expanded {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+#a0-logo img,
+.logo-expanded img {
+  height: 32px !important;
+  width: auto !important;
+  max-width: 160px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.logo-container {
+  overflow: visible !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+</style>
 </body>
 </html>

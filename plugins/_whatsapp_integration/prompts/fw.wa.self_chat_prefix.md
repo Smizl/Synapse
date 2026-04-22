@@ -1,2 +1,2 @@
-[🤖 Agent Zero]
+[🤖 Synapse]
 {{response_text}}
