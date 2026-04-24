@@ -206,5 +206,251 @@
     }
     @media (min-width: 768px) { #chat-buttons-wrapper { flex-wrap: nowrap; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } }
     </style>
+
+<style>
+/* ===== Synapse chat input overrides ===== */
+.input-row {
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.chat-more-dropdown {
+  z-index: 12;
+}
+
+.chat-more-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+    rgba(15, 22, 34, 0.72);
+  color: #e7edf7;
+  opacity: 1;
+  box-shadow:
+    0 10px 24px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.chat-more-trigger:hover {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+    rgba(18, 26, 40, 0.82);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.chat-more-panel {
+  margin-bottom: 8px;
+  min-width: 14rem;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background:
+    linear-gradient(180deg, rgba(16,22,35,0.96), rgba(18,25,39,0.94));
+  box-shadow: 0 22px 56px rgba(0,0,0,0.26);
+  padding: 8px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#chat-input-container {
+  position: relative;
+  width: 100%;
+}
+
+#chat-input {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+    rgba(15, 22, 34, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  outline: none !important;
+  border-radius: 20px;
+  color: #e7edf7;
+  font-family: var(--font-family-main), sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  min-height: 3.35rem;
+  padding: 0.9rem 52px 0.9rem 1rem;
+  margin-right: 0;
+  box-shadow:
+    0 14px 34px rgba(0,0,0,0.14),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#chat-input:hover {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+#chat-input:focus {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)),
+    rgba(18, 26, 40, 0.90);
+  border-color: rgba(123, 143, 178, 0.24);
+  box-shadow:
+    0 18px 38px rgba(0,0,0,0.18),
+    0 0 0 1px rgba(123, 143, 178, 0.10),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+  font-size: 0.92rem;
+  padding-top: 0.9rem;
+}
+
+#chat-input::placeholder {
+  color: #95a3b8;
+  opacity: 0.88;
+}
+
+#expand-button {
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #b9c5d8;
+  opacity: 0.72;
+  transition: 0.18s ease;
+}
+
+#expand-button:hover {
+  opacity: 1;
+  background: rgba(255,255,255,0.05);
+}
+
+#expand-button .material-symbols-outlined {
+  font-size: 1.1rem;
+}
+
+#chat-buttons-wrapper {
+  gap: 8px;
+  padding-left: 0;
+  align-items: flex-end;
+}
+
+.chat-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  margin: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 12px 24px rgba(0,0,0,0.16),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+#send-button {
+  background:
+    linear-gradient(180deg, rgba(123,143,178,0.92), rgba(95,117,155,0.96));
+}
+
+#send-button:hover {
+  background:
+    linear-gradient(180deg, rgba(132,152,188,0.96), rgba(104,126,163,1));
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+#send-button:active {
+  background:
+    linear-gradient(180deg, rgba(91,112,148,0.96), rgba(74,96,135,1));
+}
+
+#send-button.send-queue {
+  background:
+    linear-gradient(180deg, rgba(174,133,91,0.92), rgba(152,111,70,0.96));
+}
+
+#send-button.send-queue:hover {
+  background:
+    linear-gradient(180deg, rgba(183,142,100,0.96), rgba(160,119,78,1));
+}
+
+#microphone-button {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+    rgba(15, 22, 34, 0.78);
+  color: #d9e3f2;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+#microphone-button:hover {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+    rgba(18, 26, 40, 0.90);
+}
+
+.light-mode .chat-more-trigger,
+.light-mode #microphone-button {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.62)),
+    rgba(255,255,255,0.72);
+  border-color: rgba(100,116,139,0.14);
+  color: #1d2735;
+  box-shadow:
+    0 10px 24px rgba(15,23,42,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.72);
+}
+
+.light-mode .chat-more-panel {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,249,252,0.94));
+  border-color: rgba(15,23,42,0.08);
+  box-shadow: 0 18px 44px rgba(15,23,42,0.08);
+}
+
+.light-mode #chat-input {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.84), rgba(255,255,255,0.68)),
+    rgba(255,255,255,0.78);
+  border-color: rgba(100,116,139,0.14);
+  color: #1d2735;
+  box-shadow:
+    0 12px 28px rgba(15,23,42,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.72);
+}
+
+.light-mode #chat-input:focus {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.90), rgba(255,255,255,0.76)),
+    rgba(255,255,255,0.84);
+  border-color: rgba(99,123,167,0.20);
+}
+
+.light-mode #chat-input::placeholder,
+.light-mode #expand-button {
+  color: #66768b;
+}
+
+@media (max-width: 640px) {
+  #chat-input {
+    min-height: 4.8rem;
+    border-radius: 18px;
+    padding: 0.85rem 48px 0.85rem 0.95rem;
+  }
+
+  #chat-buttons-wrapper {
+    width: auto !important;
+    flex-wrap: nowrap !important;
+    padding-left: 0 !important;
+  }
+
+  .chat-button,
+  .chat-more-trigger {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 14px;
+  }
+}
+</style>
+
 </body>
 </html>

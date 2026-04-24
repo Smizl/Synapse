@@ -22,7 +22,7 @@
 
 
         <ul class="config-list chats-config-list no-scrollbar" x-show="$store.chats.contexts.length > 0">
-          <template x-for="context in $store.chats.contexts" :key="context.id">
+          <template x-for="(context, index) in $store.chats.contexts" :key="context.id">
             <li>
               <div :class="{'chat-container': true, 'chat-selected': context.id === $store.chats.selected}"
                 @click="$store.chats.selectChat(context.id)">
@@ -30,7 +30,7 @@
                   <span :class="{'project-color-ball': true, 'heartbeat': context.running}"
                     :style="context.project?.color ? { backgroundColor: context.project.color } : { border: '1px solid var(--color-border)' }"></span>
                   <span class="chat-name"
-                    x-text="context.name ? context.name : 'Chat #' + context.no"></span>
+                    x-text="context.name ? context.name : 'Chat #' + (index + 1)"></span>
                 </div>
                 <button class="btn-icon-action chat-list-action-btn" title="Close chat" @click.stop="$confirmClick($event, () => $store.chats.killChat(context.id))">
                   <span class="material-symbols-outlined">close</span>
@@ -73,11 +73,24 @@
     }
 
     .chats-config-list {
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
-      overflow: scroll;
+      max-height: none;
+      overflow-y: auto;
+      overflow-x: hidden;
       scroll-behavior: smooth;
-      max-height: 100%;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 40px;
+    }
+
+    .chats-config-list.no-scrollbar {
+      scrollbar-width: thin;
+      -ms-overflow-style: auto;
+    }
+
+    .chats-config-list.no-scrollbar::-webkit-scrollbar {
+      display: block;
+      width: 6px;
     }
 
     .chat-container {

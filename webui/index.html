@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="css/notification.css">
     <link rel="stylesheet" href="css/buttons.css">
     <link rel="stylesheet" href="css/tables.css">
+    <link rel="stylesheet" href="css/custom/synapse-projects.css">
 
-    <!-- Flatpickr for datetime picker -->
     <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css">
     <script src="vendor/flatpickr/flatpickr.min.js"></script>
 
@@ -32,38 +32,26 @@
 
     <script type="module" src="index.js"></script>
 
-    <!-- Bootstrap JS (only for logic, importing bundled CSS => UI conflicts) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
         crossorigin="anonymous"></script>
 
-    <!-- Then load Alpine.js -->
-    <!-- <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script> -->
     <script type="module" src="js/initFw.js"></script>
 
     <script src="vendor/ace-min/ace.js"></script>
     <link href="vendor/ace-min/ace.min.css" rel="stylesheet">
-    <!-- KaTeX CSS -->
-    <link rel="stylesheet" href="vendor/katex/katex.min.css" crossorigin="anonymous">
 
-    <!-- KaTeX javascript -->
+    <link rel="stylesheet" href="vendor/katex/katex.min.css" crossorigin="anonymous">
     <script defer src="vendor/katex/katex.min.js" crossorigin="anonymous"></script>
     <script defer src="vendor/katex/katex.auto-render.min.js" crossorigin="anonymous"></script>
 
-    <!-- QR Code Library -->
     <script src="vendor/qrcode.min.js"></script>
-
-    <!-- Google Icons -->
     <link rel="stylesheet" href="vendor/google/google-icons.css" />
-
-    <!-- Link the PWA manifest file -->
     <link rel="manifest" href="js/manifest.json">
 
     <script>
-        // Expose git info for sidebar component
         globalThis.gitinfo = { version: "{{version_no}}", commit_time: "{{version_time}}" };
 
-        // Expose runtime info for frontend components (development gating, runtime-scoped cookies).
         globalThis.runtimeInfo = {
             ...(globalThis.runtimeInfo || {}),
             id: "{{runtime_id}}",
@@ -71,89 +59,222 @@
             loggedIn: "{{logged_in}}" === "true",
         };
     </script>
-    <!-- Plugin head injections (scripts, stylesheets) -->
+
     <x-extension id="page-head"></x-extension>
     <script src="/js/translation-guard.js"></script>
-<style>
 
-/* translation stability */
-.notranslate,
-[translate="no"] {
-  unicode-bidi: isolate;
-}
+    <style>
+        .notranslate,
+        [translate="no"] {
+            unicode-bidi: isolate;
+        }
 
-.material-symbols-outlined.notranslate,
-.material-symbols-outlined[translate="no"] {
-  font-family: 'Material Symbols Outlined' !important;
-  white-space: nowrap !important;
-}
+        .material-symbols-outlined.notranslate,
+        .material-symbols-outlined[translate="no"] {
+            font-family: 'Material Symbols Outlined' !important;
+            white-space: nowrap !important;
+        }
 
-input.notranslate,
-textarea.notranslate,
-select.notranslate,
-option.notranslate {
-  white-space: nowrap !important;
-}
+        input.notranslate,
+        textarea.notranslate,
+        select.notranslate,
+        option.notranslate {
+            white-space: nowrap !important;
+        }
 
-.field-label,
-.field-title,
-.section-title,
-.section-description,
-.button,
-.dropdown-item,
-.modal-header,
-.modal-bd,
-.onboarding-welcome-text {
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
+        .field-label,
+        .field-title,
+        .section-title,
+        .section-description,
+        .button,
+        .dropdown-item,
+        .modal-header,
+        .modal-bd,
+        .onboarding-welcome-text {
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
 
-</style>
+        :root {
+            --syn-app-bg-1: #09101a;
+            --syn-app-bg-2: #0d1521;
+            --syn-app-bg-3: #121c2a;
+            --syn-main-panel: rgba(15, 22, 34, 0.78);
+            --syn-main-panel-light: rgba(255, 255, 255, 0.76);
+            --syn-main-border: rgba(148, 163, 184, 0.14);
+            --syn-main-border-strong: rgba(148, 163, 184, 0.24);
+            --syn-main-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(97, 122, 165, 0.14), transparent 24%),
+                radial-gradient(circle at top right, rgba(96, 88, 150, 0.10), transparent 22%),
+                linear-gradient(180deg, var(--syn-app-bg-1), var(--syn-app-bg-2) 45%, var(--syn-app-bg-3));
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            overflow: visible;
+        }
+
+        #right-panel {
+            position: relative;
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: visible;
+            overflow-y: visible;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.018), rgba(255,255,255,0.008)),
+                transparent;
+        }
+
+        #right-panel::before {
+            content: "";
+            position: absolute;
+            inset: 10px 12px 12px 0;
+            border-radius: 28px;
+            border: 1px solid var(--syn-main-border);
+            background: var(--syn-main-panel);
+            box-shadow:
+                var(--syn-main-shadow),
+                inset 0 1px 0 rgba(255,255,255,0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #right-panel > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        #chat-area-wrapper {
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            z-index: 1;
+            padding: 0 18px 0 10px;
+        }
+
+        #chat-history {
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        #chat-nav-buttons {
+            position: absolute;
+            right: 24px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 18px;
+            background: rgba(15, 22, 34, 0.66);
+            border: 1px solid var(--syn-main-border);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        #chat-nav-buttons .btn-icon-action {
+            border-radius: 12px;
+        }
+
+        #toast {
+            z-index: 1300;
+        }
+
+        .light-mode body {
+            background:
+                radial-gradient(circle at top left, rgba(120, 142, 180, 0.11), transparent 24%),
+                radial-gradient(circle at top right, rgba(145, 134, 193, 0.08), transparent 22%),
+                linear-gradient(180deg, #eef3f8, #e9eff6 45%, #e6edf5);
+        }
+
+        .light-mode #right-panel::before {
+            background: var(--syn-main-panel-light);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow:
+                0 18px 42px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255,255,255,0.75);
+        }
+
+        .light-mode #chat-nav-buttons {
+            background: rgba(255,255,255,0.72);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                min-height: 100vh;
+            }
+
+            #right-panel::before {
+                inset: 8px 8px 8px 0;
+                border-radius: 22px;
+            }
+
+            #chat-area-wrapper {
+                padding: 0 10px 0 6px;
+            }
+
+            #chat-nav-buttons {
+                right: 14px;
+                bottom: 16px;
+                gap: 8px;
+                padding: 8px;
+                border-radius: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body class="dark-mode device-pointer" x-data>
     <div class="container">
-        <!-- Sidebar Overlay -->
         <div id="sidebar-overlay" x-data>
             <template x-if="$store.sidebar">
                 <div class="sidebar-overlay" :class="{'visible': $store.sidebar.isOpen && $store.sidebar.isMobile()}" @click="$store.sidebar.close()"></div>
             </template>
         </div>
-        <!-- Left Sidebar (Header Icons, Quick Actions, Tabs, Chats, Tasks) -->
+
         <x-component path="sidebar/left-sidebar.html"></x-component>
 
-        <!-- Right Panel (Message History and Input Section) -->
-        <div id="right-panel" class="panel" >
-
-            <!-- top section with time, status etc. -->
+        <div id="right-panel" class="panel">
             <x-component path="chat/top-section/chat-top.html"></x-component>
 
-            <!-- Welcome Screen Component -->
             <div x-data x-show="$store.welcomeStore && $store.welcomeStore.isVisible">
                 <x-component path="welcome/welcome-screen.html"></x-component>
             </div>
-            <!-- Message History (actual messages) -->
-            <div id="chat-area-wrapper" x-data x-show="!$store.welcomeStore || !$store.welcomeStore.isVisible">
-              <div id="chat-history"></div>
 
-              <!-- Chat Navigation Buttons (floating over chat area) -->
-              <div id="chat-nav-buttons" aria-label="Chat navigation" x-cloak>
-                <button class="btn-icon-action" title="Scroll to top" @click="$store.chatNavigation.scrollToTop()">
-                  <span class="material-symbols-outlined">vertical_align_top</span>
-                </button>
-                <button class="btn-icon-action" title="Previous user message" @click="$store.chatNavigation.scrollToPrevUserMessage()">
-                  <span class="material-symbols-outlined">keyboard_arrow_up</span>
-                </button>
-                <button class="btn-icon-action" title="Next user message" @click="$store.chatNavigation.scrollToNextUserMessage()">
-                  <span class="material-symbols-outlined">keyboard_arrow_down</span>
-                </button>
-                <button class="btn-icon-action" title="Scroll to bottom" @click="$store.chatNavigation.scrollToBottom()">
-                  <span class="material-symbols-outlined">vertical_align_bottom</span>
-                </button>
-              </div>
+            <div id="chat-area-wrapper" x-data x-show="!$store.welcomeStore || !$store.welcomeStore.isVisible">
+                <div id="chat-history"></div>
+
+                <div id="chat-nav-buttons" aria-label="Chat navigation" x-cloak>
+                    <button class="btn-icon-action" title="Scroll to top" @click="$store.chatNavigation.scrollToTop()">
+                        <span class="material-symbols-outlined notranslate" translate="no">vertical_align_top</span>
+                    </button>
+                    <button class="btn-icon-action" title="Previous user message" @click="$store.chatNavigation.scrollToPrevUserMessage()">
+                        <span class="material-symbols-outlined notranslate" translate="no">keyboard_arrow_up</span>
+                    </button>
+                    <button class="btn-icon-action" title="Next user message" @click="$store.chatNavigation.scrollToNextUserMessage()">
+                        <span class="material-symbols-outlined notranslate" translate="no">keyboard_arrow_down</span>
+                    </button>
+                    <button class="btn-icon-action" title="Scroll to bottom" @click="$store.chatNavigation.scrollToBottom()">
+                        <span class="material-symbols-outlined notranslate" translate="no">vertical_align_bottom</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- NEW: Toast Stack Component -->
             <div style="position: relative; height: 0;">
                 <x-component path="notifications/notification-toast-stack.html"></x-component>
             </div>
@@ -167,20 +288,16 @@ option.notranslate {
                 <button class="toast__copy" style="display: none;">Copy</button>
                 <button class="toast__close">Close</button>
             </div>
-            <!-- Chat Input Area -->
+
             <div x-show="!$store.welcomeStore || !$store.welcomeStore.isVisible">
-                <!-- Progress Bar -->
                 <x-component path="chat/input/progress.html"></x-component>
-                <!-- Input Section -->
                 <x-component path="chat/input/chat-bar.html"></x-component>
             </div>
         </div>
-                        </div>
+    </div>
 
-    <!-- Drag and Drop Overlay Component -->
     <x-component path="chat/attachments/dragDropOverlay.html"></x-component>
 
-    <!-- Register Service Worker for offline support and caching -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -192,7 +309,6 @@ option.notranslate {
             });
         }
     </script>
-
 </body>
 
 </html>

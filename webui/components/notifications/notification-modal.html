@@ -79,239 +79,245 @@
         </template>
     </div>
 
-    <style>
-        /* Modal-specific styles that override the standard modal */
-        .modal-container.notification-modal {
-            width: 90%;
-            max-width: 600px;
-            max-height: 80vh;
-        }
+    
 
-        .notification-header-actions {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            justify-content: flex-end;
-            width: 100%;
-        }
 
-        .notification-action {
-            padding: 0.5rem 0.75rem;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 4px;
-            color: var(--color-text);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
 
-        .notification-action:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
 
-        .notification-action:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
 
-        .notification-action:disabled:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
+<style>
+/* ===== Synapse notification modal overrides ===== */
+.modal-container.notification-modal {
+  width: min(92vw, 720px) !important;
+  max-width: 720px !important;
+  max-height: 84vh !important;
+}
 
-        /* Notification List */
-        .notification-list {
-            max-height: 60vh;
-            overflow-y: auto;
-            padding: 0.5rem 0;
-        }
+.modal-header {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+    rgba(18, 26, 40, 0.66) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 
-        .notification-list::-webkit-scrollbar {
-            width: 6px;
-        }
+.modal-title {
+  color: #eef3fa !important;
+  letter-spacing: -0.02em;
+}
 
-        .notification-list::-webkit-scrollbar-track {
-            background: transparent;
-        }
+.modal-bd,
+.modal-scroll {
+  background:
+    radial-gradient(circle at top left, rgba(90, 116, 160, 0.10), transparent 26%),
+    linear-gradient(180deg, rgba(11,17,27,0.96), rgba(16,24,38,0.96)) !important;
+}
 
-        .notification-list::-webkit-scrollbar-thumb {
-            background-color: rgba(155, 155, 155, 0.5);
-            border-radius: 6px;
-            transition: background-color 0.2s ease;
-        }
+.modal-subheader {
+  margin-bottom: 10px;
+}
 
-        .notification-list::-webkit-scrollbar-thumb:hover {
-            background-color: rgba(155, 155, 155, 0.7);
-        }
+.notification-header-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+}
 
-        /* Include all the notification item styles from the CSS file */
-        .notification-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            padding: 1rem;
-            margin-bottom: 0.5rem;
-            background: rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            position: relative;
-        }
+.notification-action {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+    rgba(18, 26, 40, 0.56) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  color: #e7edf7 !important;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow:
+    0 10px 24px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
 
-        .notification-item:hover {
-            background: rgba(0, 0, 0, 0.15);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
+.notification-action:hover {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+    rgba(18, 26, 40, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
 
-        .notification-item:last-child {
-            margin-bottom: 0;
-        }
+.notification-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 
-        .notification-item.unread {
-            border-left: 4px solid var(--color-primary);
-            background: var(--color-panel);
-        }
+.notification-list {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.25rem 0;
+}
 
-        .notification-item.read {
-            opacity: 0.85;
-            background: var(--color-panel);
-        }
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  margin-bottom: 0.7rem;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+    rgba(18, 26, 40, 0.58) !important;
+  border: 1px solid rgba(148, 163, 184, 0.12) !important;
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.14),
+    inset 0 1px 0 rgba(255,255,255,0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+}
 
-        .notification-item.read .notification-title {
-            color: var(--color-text-muted);
-        }
+.notification-item:hover {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+    rgba(18, 26, 40, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.20) !important;
+}
 
-        .notification-item.read .notification-message {
-            color: var(--color-text-muted);
-        }
+.notification-item.unread {
+  border-left: 3px solid #7b8fb2 !important;
+}
 
-        /* Notification Icon */
-        .notification-icon {
-            font-size: 1.1rem;
-            line-height: 1;
-            opacity: 0.8;
-            min-width: 20px;
-            text-align: center;
-            margin-top: 0.1rem;
-        }
+.notification-item.read {
+  opacity: 0.84;
+}
 
-        .notification-info .notification-icon {
-            color: #2196F3;
-        }
+.notification-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(148,163,184,0.10);
+  margin-top: 0.05rem;
+}
 
-        .notification-success .notification-icon {
-            color: #4CAF50;
-        }
+.notification-title {
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: #eef3fa !important;
+  margin-bottom: 0.25rem;
+  line-height: 1.35;
+}
 
-        .notification-warning .notification-icon {
-            color: #FF9800;
-        }
+.notification-message {
+  font-size: 0.84rem;
+  color: #c4d0e0 !important;
+  line-height: 1.5;
+  margin-bottom: 0.45rem;
+}
 
-        .notification-error .notification-icon {
-            color: #F44336;
-        }
+.notification-timestamp {
+  font-size: 0.74rem;
+  color: #94a3b8 !important;
+  opacity: 0.9;
+  margin-top: 0.35rem;
+}
 
-        .notification-progress .notification-icon {
-            color: #9C27B0;
-            animation: spin 2s linear infinite;
-        }
+.notification-expand-toggle {
+  margin-top: 0.45rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  color: #dce6f4 !important;
+  border: none;
+}
 
-        /* Notification Content */
-        .notification-content {
-            flex: 1;
-            min-width: 0;
-        }
+.notification-expand-toggle:hover {
+  background: rgba(255,255,255,0.08) !important;
+}
 
-        .notification-title {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--color-primary);
-            margin-bottom: 0.25rem;
-            line-height: 1.3;
-        }
+.notification-detail {
+  margin-top: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(7, 12, 20, 0.32) !important;
+  border: 1px solid rgba(148, 163, 184, 0.10) !important;
+  border-left: 3px solid rgba(123, 143, 178, 0.30) !important;
+}
 
-        .notification-message {
-            font-size: 0.85rem;
-            color: var(--color-text);
-            line-height: 1.4;
-            margin-bottom: 0.5rem;
-        }
+.notification-detail-content {
+  color: #d5deec !important;
+}
 
-        .notification-expand-toggle {
-            background: transparent;
-            border: none;
-            color: var(--color-text);
-            cursor: pointer;
-            padding: 0.25rem;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-            font-size: 0.8rem;
-            opacity: 0.7;
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
+.notification-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #95a3b8 !important;
+}
 
-        .notification-expand-toggle:hover {
-            opacity: 1;
-            background: rgba(255, 255, 255, 0.1);
-        }
+.notification-empty-icon {
+  font-size: 3rem;
+  opacity: 0.45;
+  margin-bottom: 0.7rem;
+}
 
-        .notification-timestamp {
-            font-size: 0.75rem;
-            color: var(--color-text);
-            opacity: 0.6;
-            margin-top: 0.5rem;
-        }
+.light-mode .modal-header {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.84), rgba(255,255,255,0.66)),
+    rgba(255,255,255,0.78) !important;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.10) !important;
+}
 
-        /* Notification Detail */
-        .notification-detail {
-            margin-top: 0.75rem;
-            padding: 0.75rem;
-            background: rgba(0, 0, 0, 0.1);
-            border-radius: 6px;
-            border-left: 3px solid rgba(255, 255, 255, 0.2);
-            overflow: hidden;
-            transition: all 0.2s ease;
-        }
+.light-mode .modal-title {
+  color: #1d2735 !important;
+}
 
-        .notification-detail-content {
-            font-size: 0.85rem;
-            line-height: 1.4;
-            color: var(--color-text);
-        }
+.light-mode .modal-bd,
+.light-mode .modal-scroll {
+  background:
+    radial-gradient(circle at top left, rgba(132, 149, 182, 0.10), transparent 26%),
+    linear-gradient(180deg, rgba(238,243,249,0.96), rgba(232,238,246,0.96)) !important;
+}
 
-        /* Empty State */
-        .notification-empty {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: var(--color-text);
-            opacity: 0.6;
-        }
+.light-mode .notification-action,
+.light-mode .notification-item {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,255,255,0.66)),
+    rgba(255,255,255,0.72) !important;
+  border-color: rgba(100, 116, 139, 0.12) !important;
+  box-shadow:
+    0 10px 24px rgba(15,23,42,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.72);
+}
 
-        .notification-empty-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            opacity: 0.5;
-        }
+.light-mode .notification-title {
+  color: #1d2735 !important;
+}
 
-        /* Animations */
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
-            }
+.light-mode .notification-message {
+  color: #4d5e74 !important;
+}
 
-            to {
-                transform: rotate(360deg);
-            }
-        }
-    </style>
+.light-mode .notification-timestamp,
+.light-mode .notification-empty {
+  color: #66768b !important;
+}
+
+.light-mode .notification-detail {
+  background: rgba(255,255,255,0.56) !important;
+  border-color: rgba(100, 116, 139, 0.10) !important;
+}
+</style>
 
 </body>
 

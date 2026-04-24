@@ -161,15 +161,7 @@
         <template x-if="$store.onboarding">
             <div x-init="$store.onboarding.onOpen()" x-destroy="$store.onboarding.cleanup()">
                 
-                <div class="modal-header">
-    <div style="width:100%; display:flex; justify-content:center; align-items:center; padding: 12px 0 8px 0;">
-        <img src="/public/icon.svg" alt="Synapse" style="height:120px; width:120px; display:block;">
-    </div>
-    <div style="width:100%; display:flex; justify-content:center; align-items:center; padding: 8px 0 4px 0;">
-        
-    </div>
-                    
-                </div>
+                <div class="onboarding-logo-header"><img src="/public/icon.svg" alt="Synapse"></div>
 
                 <div class="modal-scroll">
                     <div class="modal-bd onboarding-body">
@@ -391,4 +383,34 @@
         </template>
     </div>
 </body>
-</html>
+</html><style>
+.welcome-container {
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 28px;
+    padding-bottom: 80px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.welcome-shell {
+    padding-bottom: 60px;
+}
+
+.welcome-banners-panel {
+    max-height: none;
+    overflow: visible;
+}
+
+.welcome-banners {
+    max-height: none;
+    overflow: visible;
+}
+
+body:has(.welcome-container) {
+    overflow: hidden;
+}
+</style>

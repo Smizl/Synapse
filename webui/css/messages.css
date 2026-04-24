@@ -785,3 +785,28 @@
     opacity: 0;
   }
 }
+/* Synapse chat area background tune */
+.light-mode #chat-history {
+  background:
+    radial-gradient(circle at top left, rgba(132, 149, 182, 0.10), transparent 26%),
+    radial-gradient(circle at top right, rgba(138, 150, 186, 0.06), transparent 22%),
+    linear-gradient(180deg, #eef3f9 0%, #e8eef6 52%, #e4ebf3 100%);
+}
+
+#chat-history {
+  position: relative;
+}
+
+#chat-history::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.018), rgba(255,255,255,0.006));
+}
+
+.light-mode #chat-history::before {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08));
+}

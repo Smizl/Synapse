@@ -13,25 +13,28 @@
             <div style="width: 100%; display: contents;"
                  x-init="$store.composerBanner?.init()"
                  x-effect="$store.chats?.selected && $store.composerBanner?.refresh()">
-                <!-- Missing API keys (global model config) -->
+
                 <template x-if="$store.composerBanner && $store.composerBanner.hasMissingApiKeys">
                     <div class="composer-banner composer-banner--danger" role="alert">
-                        <span class="material-symbols-outlined composer-banner-icon" aria-hidden="true">error</span>
+                        <div class="composer-banner-icon-wrap">
+                            <span class="material-symbols-outlined composer-banner-icon notranslate" aria-hidden="true" translate="no">error</span>
+                        </div>
+
                         <div class="composer-banner-text">
-                            <span class="composer-banner-title">API key missing</span>
+                            <span class="composer-banner-title">API key required</span>
                             <span class="composer-banner-detail" x-text="$store.composerBanner.missingApiKeysSummaryText"></span>
                         </div>
-                        <button type="button" class="btn btn-ok composer-banner-cta"
+
+                        <button type="button"
+                                class="btn btn-ok composer-banner-cta"
                                 @click="window.openModal('/plugins/_onboarding/webui/onboarding.html')">
-                            Insert API key
+                            Open setup
                         </button>
                     </div>
                 </template>
 
-                <!-- Message Queue section -->
                 <x-component path="chat/message-queue/message-queue.html"></x-component>
 
-                <!-- Attachment Preview section -->
                 <div>
                     <x-component path="chat/attachments/inputPreview.html" />
                 </div>
@@ -43,78 +46,160 @@
         <x-extension id="chat-input-end"></x-extension>
     </div>
 
-
     <style>
-    /* Input section wrapper */
     #input-section {
+      --syn-input-bg: rgba(15, 22, 34, 0.88);
+      --syn-input-border: rgba(148, 163, 184, 0.14);
+      --syn-input-border-strong: rgba(148, 163, 184, 0.24);
+      --syn-input-text: #e8eef7;
+      --syn-input-muted: #97a4b8;
+      --syn-input-soft: #c2cede;
+      --syn-danger-bg: rgba(120, 56, 66, 0.16);
+      --syn-danger-border: rgba(187, 108, 124, 0.28);
+      --syn-danger-accent: #d3a2ab;
+      --syn-danger-icon-bg: rgba(187, 108, 124, 0.12);
+
       position: relative;
-      background-color: var(--color-panel);
-      display: -webkit-flex;
       display: flex;
       flex-direction: column;
-      gap: var(--spacing-xs);
-      padding: var(--spacing-xxs) var(--spacing-md) var(--spacing-sm) 0.8rem;
-      align-items: start;
-      place-items: normal;
+      gap: 8px;
+      padding: 8px 16px 14px 14px;
+      align-items: stretch;
       flex-shrink: 0;
       overflow: visible;
       z-index: 1001;
+      background:
+        linear-gradient(180deg, rgba(10, 15, 24, 0.92), rgba(12, 18, 29, 0.86));
+      border-top: 1px solid rgba(148, 163, 184, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .light-mode #input-section {
+      --syn-input-bg: rgba(255, 255, 255, 0.84);
+      --syn-input-border: rgba(100, 116, 139, 0.14);
+      --syn-input-border-strong: rgba(100, 116, 139, 0.22);
+      --syn-input-text: #1b2636;
+      --syn-input-muted: #66768b;
+      --syn-input-soft: #455468;
+      --syn-danger-bg: rgba(190, 104, 119, 0.10);
+      --syn-danger-border: rgba(190, 104, 119, 0.22);
+      --syn-danger-accent: #9d5863;
+      --syn-danger-icon-bg: rgba(190, 104, 119, 0.10);
+
+      background:
+        linear-gradient(180deg, rgba(246, 249, 253, 0.94), rgba(239, 244, 250, 0.88));
+      border-top: 1px solid rgba(100, 116, 139, 0.08);
     }
 
     @media (max-width: 768px) {
-      #input-section { align-items: normal !important; }
+      #input-section {
+        padding: 8px 12px 12px 12px;
+      }
     }
 
     .composer-banner {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 2px;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+        var(--syn-input-bg);
+      border: 1px solid var(--syn-input-border);
+      box-sizing: border-box;
+      box-shadow:
+        0 10px 24px rgba(0,0,0,0.14),
+        inset 0 1px 0 rgba(255,255,255,0.025);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .composer-banner--danger {
+      border-color: var(--syn-danger-border);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+        var(--syn-danger-bg);
+    }
+
+    .composer-banner-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
-      gap: var(--spacing-sm);
-      width: 100%;
-      padding: var(--spacing-xs) var(--spacing-sm);
-      margin-bottom: var(--spacing-xxs);
-      background: var(--color-panel);
-      border: 1px solid var(--color-border);
-      border-radius: 6px;
-      box-sizing: border-box;
-    }
-    .composer-banner--danger {
-      border-left: 4px solid #F44336;
-    }
-    .composer-banner--danger .composer-banner-icon {
-      color: #F44336;
-    }
-    .composer-banner-icon {
+      justify-content: center;
+      background: var(--syn-danger-icon-bg);
+      border: 1px solid rgba(255,255,255,0.04);
       flex-shrink: 0;
-      font-size: 1.25rem;
     }
+
+    .composer-banner-icon {
+      color: var(--syn-danger-accent);
+      font-size: 1.1rem;
+    }
+
     .composer-banner-text {
-      flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
       text-align: left;
     }
+
     .composer-banner-title {
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--color-text);
+      font-weight: 650;
+      font-size: 0.88rem;
+      letter-spacing: -0.01em;
+      color: var(--syn-input-text);
     }
+
     .composer-banner-detail {
       font-size: 0.78rem;
-      color: var(--color-secondary);
-      line-height: 1.35;
+      color: var(--syn-input-muted);
+      line-height: 1.45;
       word-break: break-word;
     }
+
     .composer-banner-cta {
       flex-shrink: 0;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.65rem;
+      min-height: 38px;
+      padding: 0.5rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border: 1px solid var(--syn-input-border-strong);
+      background: rgba(255,255,255,0.05);
+      color: var(--syn-input-soft);
+      transition: 0.2s ease;
     }
+
+    .composer-banner-cta:hover {
+      transform: translateY(-1px);
+      border-color: var(--syn-danger-border);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+    }
+
+    .light-mode .composer-banner-cta:hover {
+      color: #1d2735;
+    }
+
     @media (max-width: 768px) {
       .composer-banner {
-        flex-wrap: wrap;
+        grid-template-columns: 1fr;
+        align-items: start;
       }
+
+      .composer-banner-icon-wrap {
+        width: 36px;
+        height: 36px;
+      }
+
       .composer-banner-cta {
         width: 100%;
       }
